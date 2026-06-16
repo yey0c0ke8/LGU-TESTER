@@ -8,7 +8,10 @@ window.KOS_AI = {
   endpoint: '/api/chat',
 
   async enhance({ query, context, mode, style, language, emotion }) {
-    if (!query) return null;
+    if (!query) {
+      console.log('[KOS-AI-PROVIDER] No query provided');
+      return null;
+    }
 
     try {
       const conversation = (KOS.memory.conversation || []).slice(-6).map(entry => [
@@ -16,6 +19,7 @@ window.KOS_AI = {
         { role: 'assistant', content: entry.response }
       ]).flat();
 
+      console.log('[KOS-AI-PROVIDER] Sending request to /api/chat');
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 25000);
 
@@ -36,14 +40,22 @@ window.KOS_AI = {
 
       clearTimeout(timeout);
 
-      if (!resp.ok) return null;
+      if (!resp.ok) {
+        console.error('[KOS-AI-PROVIDER] API response not ok:', resp.status, resp.statusText);
+        return null;
+      }
 
       const data = await resp.json();
 
-      if (data.error || !data.response) return null;
+      if (data.error || !data.response) {
+        console.error('[KOS-AI-PROVIDER] API error:', data.error || 'No response');
+        return null;
+      }
 
+      console.log('[KOS-AI-PROVIDER] Got response:', data.response.substring(0, 100) + '...');
       return data.response;
-    } catch {
+    } catch (e) {
+      console.error('[KOS-AI-PROVIDER] Fetch error:', e.message, e.stack);
       return null;
     }
   }

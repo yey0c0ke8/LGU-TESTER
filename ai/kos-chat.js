@@ -629,11 +629,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function processQuery(query) {
     hideEmptyState();
-    const result = await KOS.legalReasoningEngine.process(query);
-    KOS.contextEngine.update(query, result.response, KOS.pageContext);
-    const suggestions = KOS.suggestionEngine.generate(query, result);
-    saveConversation();
-    return { result, suggestions };
+    console.log('[KOS-CHAT] Processing query:', query);
+    try {
+      const result = await KOS.legalReasoningEngine.process(query);
+      console.log('[KOS-CHAT] Process result:', result);
+      KOS.contextEngine.update(query, result.response, KOS.pageContext);
+      const suggestions = KOS.suggestionEngine.generate(query, result);
+      saveConversation();
+      return { result, suggestions };
+    } catch (e) {
+      console.error('[KOS-CHAT] Error processing query:', e.message, e.stack);
+      throw e;
+    }
   }
 
   /* =========================
@@ -666,6 +673,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const { result, suggestions } = await processQuery(message);
+      console.log('[KOS-CHAT] Got result, response length:', result.response.length);
 
       thinking.stopRotating(true);
 
@@ -686,6 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       updatePageContext();
     } catch (e) {
+      console.error('[KOS-CHAT] Error in sendChatMessage:', e.message, e.stack);
       thinking.wrapper.remove();
       createMessage({
         type: 'ai',

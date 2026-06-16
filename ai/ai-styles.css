@@ -21,7 +21,7 @@
 
 .ai-modal.active{
     opacity:1;
-    pointer-events:auto;
+    pointer-events:none;
 }
 
 .ai-modal.active.minimized .ai-panel{
@@ -39,9 +39,12 @@
     flex-direction:column;
     border-radius:30px;
     overflow:hidden;
-    background:linear-gradient(180deg,rgba(13,22,17,.96),rgba(8,14,11,.98));
+    background:linear-gradient(180deg,rgba(13,22,17,.92),rgba(8,14,11,.94));
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
     border:1px solid rgba(255,255,255,.06);
     box-shadow:0 24px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.04);
+    pointer-events:auto;
     transform:translateX(calc(100% + 30px)) scale(.96);
     opacity:0;
     transition:transform .56s cubic-bezier(.16,1,.3,1),opacity .42s cubic-bezier(.16,1,.3,1);
@@ -77,6 +80,7 @@
     cursor:grab;
     user-select:none;
     -webkit-user-select:none;
+    pointer-events:auto;
 }
 
 .ai-panel.dragging .ai-panel-top{
@@ -737,22 +741,6 @@
     margin-top:1px;
 }
 
-@media(max-width:768px){
-    .kos-quick-actions{
-        bottom:84px;
-        right:18px;
-        min-width:160px;
-    }
-}
-
-@media(max-width:480px){
-    .kos-quick-actions{
-        bottom:76px;
-        right:14px;
-        min-width:150px;
-    }
-}
-
 /* LOADING SCREEN */
 
 .kos-loading{
@@ -824,12 +812,10 @@
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   RESPONSIVE
+   RESPONSIVE SYSTEM
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   READING COMPANION CHIPS
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* READING COMPANION CHIPS */
 
 .kos-companion-chips{
     position:fixed;
@@ -950,6 +936,28 @@
     }
 }
 
+@media(max-width:600px){
+    .ai-panel{
+        height:80vh;
+        max-height:80vh;
+    }
+    .ai-panel-title h3{
+        font-size:.86rem;
+    }
+    .ai-panel-title p{
+        font-size:.68rem;
+    }
+    .ai-input{
+        font-size:.84rem;
+    }
+    .kos-loading-title{
+        font-size:1.06rem;
+    }
+    .kos-loading-subtitle{
+        font-size:.8rem;
+    }
+}
+
 @media(max-width:480px){
     .ai-panel{
         height:82vh;
@@ -987,5 +995,300 @@
     .kos-bubble-orb{
         width:18px;
         height:18px;
+    }
+
+    .kos-quick-actions{
+        bottom:76px;
+        right:14px;
+        min-width:150px;
+    }
+
+    .kos-companion-chips{
+        bottom:72px;
+        right:14px;
+    }
+    .kos-companion-chip{
+        padding:6px 14px;
+        font-size:.72rem;
+    }
+}
+
+@media(max-width:412px){
+    .ai-panel{
+        height:84vh;
+        max-height:84vh;
+    }
+    .ai-panel-top{
+        padding:12px 14px;
+    }
+    .ai-panel-title{
+        gap:8px;
+    }
+    .ai-panel-title h3{
+        font-size:.82rem;
+    }
+    .ai-panel-title p{
+        font-size:.64rem;
+    }
+    .ai-min-btn,.ai-close-btn,.kos-about-btn{
+        width:30px;
+        height:30px;
+        font-size:.95rem;
+    }
+    .ai-input{
+        font-size:.8rem;
+        padding:8px 0;
+    }
+    .ai-input-bar{
+        padding:3px 3px 3px 14px;
+    }
+    .ai-send-btn{
+        width:34px;
+        height:34px;
+    }
+    .ai-send-btn svg{
+        width:16px;
+        height:16px;
+    }
+    .kos-empty-title{
+        font-size:.96rem;
+    }
+    .kos-empty-desc{
+        font-size:.76rem;
+    }
+    .kos-chip{
+        font-size:.72rem;
+        padding:6px 12px;
+    }
+    .suggestion-chip{
+        font-size:.7rem;
+        padding:6px 12px;
+    }
+    .kos-loading-orb{
+        width:46px;
+        height:46px;
+    }
+    .kos-about-content{
+        padding:32px 24px;
+    }
+}
+
+@media(max-width:390px){
+    .ai-panel{
+        height:86vh;
+        max-height:86vh;
+    }
+    .ai-conversation{
+        gap:10px;
+        padding:12px 12px 8px;
+    }
+    .ai-bubble{
+        padding:10px 12px;
+        font-size:.8rem;
+        border-radius:16px;
+    }
+    .ai-avatar{
+        width:24px;
+        height:24px;
+        font-size:.56rem;
+    }
+    .ai-message{
+        gap:8px;
+    }
+    .ai-input-shell{
+        padding:0 10px 10px;
+    }
+    .ai-input-bar{
+        padding:2px 2px 2px 12px;
+        border-radius:24px;
+    }
+    .ai-input{
+        font-size:.78rem;
+    }
+    .ai-send-btn{
+        width:32px;
+        height:32px;
+    }
+    .ai-send-btn svg{
+        width:14px;
+        height:14px;
+    }
+    .ai-suggestions{
+        padding:2px 12px 8px;
+        gap:6px;
+    }
+    .suggestion-chip{
+        font-size:.66rem;
+        padding:5px 10px;
+    }
+    .kos-page-context{
+        font-size:.62rem;
+        padding:3px 10px;
+        margin:0 12px 3px;
+    }
+    .kos-bubble{
+        bottom:12px;
+        right:12px;
+        width:44px;
+        height:44px;
+    }
+    .kos-bubble-orb{
+        width:16px;
+        height:16px;
+    }
+}
+
+@media(max-width:360px){
+    .ai-panel{
+        height:88vh;
+        max-height:88vh;
+        border-radius:20px 20px 0 0;
+    }
+    .ai-panel-top{
+        padding:10px 12px;
+    }
+    .ai-panel-title h3{
+        font-size:.78rem;
+    }
+    .ai-panel-title p{
+        font-size:.6rem;
+    }
+    .ai-status-wrap{
+        width:10px;
+        height:10px;
+    }
+    .ai-status-pulse{
+        inset:-3px;
+    }
+    .ai-min-btn,.ai-close-btn,.kos-about-btn{
+        width:28px;
+        height:28px;
+        font-size:.85rem;
+    }
+    .ai-conversation{
+        padding:10px 10px 6px;
+        gap:8px;
+    }
+    .ai-bubble{
+        padding:8px 10px;
+        font-size:.76rem;
+        line-height:1.6;
+    }
+    .ai-avatar{
+        width:22px;
+        height:22px;
+        font-size:.52rem;
+    }
+    .ai-message{
+        gap:6px;
+        max-width:98%;
+    }
+    .ai-input{
+        font-size:.74rem;
+        padding:6px 0;
+    }
+    .ai-input-shell{
+        padding:0 8px 8px;
+    }
+    .ai-input-bar{
+        padding:2px 2px 2px 10px;
+    }
+    .ai-send-btn{
+        width:30px;
+        height:30px;
+    }
+    .ai-send-btn svg{
+        width:13px;
+        height:13px;
+    }
+    .kos-empty-title{
+        font-size:.9rem;
+    }
+    .kos-empty-powered{
+        font-size:.66rem;
+    }
+    .kos-empty-desc{
+        font-size:.72rem;
+    }
+    .kos-chip{
+        font-size:.68rem;
+        padding:5px 10px;
+    }
+    .suggestion-chip{
+        font-size:.64rem;
+    }
+    .kos-bubble{
+        width:40px;
+        height:40px;
+        bottom:10px;
+        right:10px;
+    }
+    .kos-bubble-orb{
+        width:14px;
+        height:14px;
+    }
+}
+
+@media(max-width:320px){
+    .ai-panel{
+        height:90vh;
+        max-height:90vh;
+        border-radius:18px 18px 0 0;
+    }
+    .ai-panel-top{
+        padding:8px 10px;
+    }
+    .ai-panel-title h3{
+        font-size:.72rem;
+    }
+    .ai-panel-title p{
+        font-size:.56rem;
+    }
+    .ai-min-btn,.ai-close-btn,.kos-about-btn{
+        width:26px;
+        height:26px;
+        font-size:.8rem;
+    }
+    .ai-conversation{
+        padding:8px 8px 4px;
+        gap:6px;
+    }
+    .ai-bubble{
+        padding:6px 8px;
+        font-size:.72rem;
+        border-radius:14px;
+    }
+    .ai-avatar{
+        width:20px;
+        height:20px;
+        font-size:.48rem;
+    }
+    .ai-input-bar{
+        padding:1px 1px 1px 8px;
+        border-radius:20px;
+    }
+    .ai-input{
+        font-size:.7rem;
+        padding:5px 0;
+    }
+    .ai-input-shell{
+        padding:0 6px 6px;
+    }
+    .ai-send-btn{
+        width:28px;
+        height:28px;
+    }
+    .ai-send-btn svg{
+        width:12px;
+        height:12px;
+    }
+    .kos-about-content{
+        padding:24px 16px;
+    }
+    .kos-about-title{
+        font-size:.96rem;
+    }
+    .kos-about-desc{
+        font-size:.74rem;
     }
 }

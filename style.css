@@ -650,7 +650,6 @@ CHAPTERS WRAPPER
 /* =========================
 TRACK
 ========================= */
-
 .chapters-track{
 
     position:relative;
@@ -686,7 +685,10 @@ TRACK
     padding-right:clamp(320px,26vw,500px);
 
     will-change:
+
         scroll-position;
+
+    max-width:100%;
 
 }
 
@@ -1680,6 +1682,142 @@ MUNICIPAL ASSISTANT — FLOATING PANEL
 
 /* === RESPONSIVE === */
 
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESPONSIVE SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* 1600px and above — Large Desktop */
+@media(min-width:1600px){
+    .hero-rail-text h2{
+        font-size:clamp(5rem,5.6vw,6.8rem);
+    }
+    .chapters-track{
+        padding-left:clamp(480px,30vw,680px);
+        padding-right:clamp(380px,24vw,560px);
+    }
+    .hero-rail-header{
+        width:min(88%,1400px);
+    }
+    .chapter-card{
+        flex:0 0 310px;
+        width:310px;
+        min-width:310px;
+    }
+}
+
+/* 1440px — Desktop */
+@media(min-width:1440px) and (max-width:1599px){
+    .hero-rail-text h2{
+        font-size:clamp(4.2rem,5.2vw,5.8rem);
+    }
+    .chapters-track{
+        padding-left:clamp(440px,32vw,580px);
+        padding-right:clamp(340px,24vw,480px);
+    }
+    .hero-rail-header{
+        width:min(90%,1400px);
+    }
+}
+
+/* 1366px — Laptop */
+@media(min-width:1281px) and (max-width:1439px){
+    .hero-rail-text h2{
+        font-size:clamp(3.8rem,5vw,5.4rem);
+    }
+    .chapters-track{
+        padding-left:clamp(400px,30vw,520px);
+        padding-right:clamp(300px,22vw,420px);
+    }
+}
+
+/* 1280px — Laptop */
+@media(min-width:1025px) and (max-width:1280px){
+    .hero-rail-text h2{
+        font-size:clamp(3.2rem,4.8vw,4.8rem);
+        letter-spacing:-2.5px;
+    }
+    .chapters-track{
+        padding-left:clamp(320px,28vw,460px);
+        padding-right:clamp(240px,20vw,360px);
+    }
+    .hero-rail-content{
+        gap:20px;
+    }
+    .hero-rail-text p{
+        max-width:600px;
+    }
+}
+
+/* 1024px — Tablet Landscape / Small Laptop */
+@media(max-width:1024px){
+    .hero-rail-text h2{
+        font-size:clamp(2.8rem,5.5vw,4.2rem);
+        letter-spacing:-2px;
+    }
+    .chapters-track{
+        padding-left:clamp(60px,12vw,200px);
+        padding-right:clamp(60px,12vw,200px);
+        gap:24px;
+    }
+    .chapter-card{
+        flex:0 0 280px;
+        width:280px;
+        min-width:280px;
+    }
+    .chapter-image-wrap{
+        height:170px;
+    }
+    .chapter-content{
+        min-height:230px;
+        padding:18px 20px 22px;
+    }
+    .chapter-content h3{
+        min-height:68px;
+        font-size:1.08rem;
+    }
+    .chapter-content p{
+        min-height:96px;
+        font-size:.84rem;
+    }
+    .hero-rail-text p{
+        max-width:540px;
+    }
+    .prev-btn{
+        left:20px;
+    }
+    .next-btn{
+        right:20px;
+    }
+    .rail-btn{
+        width:48px;
+        height:48px;
+    }
+}
+
+/* 820px — iPad Air / Tablet Portrait */
+@media(max-width:820px){
+    .hero-rail-text h2{
+        font-size:clamp(2.6rem,6vw,3.8rem);
+    }
+    .chapters-track{
+        padding-left:40px;
+        padding-right:40px;
+        gap:22px;
+    }
+    .hero-rail-text p{
+        max-width:480px;
+        font-size:.92rem;
+    }
+    .hero-rail-content{
+        gap:18px;
+    }
+    .hero-rail-status{
+        padding:12px 16px;
+        font-size:.82rem;
+    }
+}
+
+/* 768px — Tablet Portrait / Large Phone */
 @media(max-width:768px){
     .ai-modal{
         align-items:flex-end;
@@ -1720,8 +1858,157 @@ MUNICIPAL ASSISTANT — FLOATING PANEL
     .ai-suggestions{
         padding:2px 16px 10px;
     }
+
+    /* HOME PAGE MOBILE RESPONSIVENESS */
+
+    .chapters-track{
+        padding-left:16px;
+        padding-right:16px;
+        gap:16px;
+    }
+
+    .chapter-card{
+        width:82vw;
+        min-width:82vw;
+        flex:0 0 82vw;
+    }
+
+    .floating-nav{
+        padding:12px 16px;
+        width:94%;
+        top:12px;
+    }
+
+    .nav-logo{
+        width:46px;
+        height:46px;
+    }
+
+    .nav-text h1{
+        font-size:1rem;
+    }
+
+    .nav-text p{
+        font-size:.72rem;
+    }
+
+    .hero-rail-content{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:18px;
+    }
+
+    .hero-rail-text h2{
+        font-size:clamp(2.5rem,10vw,4rem);
+    }
+
+    .rail-btn{
+        display:none;
+    }
+
+    .hero-rail-label{
+        font-size:.64rem;
+        letter-spacing:4px;
+    }
+
+    .hero-content{
+        padding-top:120px;
+    }
+
+    .chapter-image-wrap{
+        height:160px;
+    }
+
+    .chapter-content{
+        min-height:220px;
+        padding:16px 18px 20px;
+    }
+
+    .chapter-content h3{
+        min-height:60px;
+        font-size:1.04rem;
+    }
+
+    .chapter-content p{
+        min-height:90px;
+        font-size:.82rem;
+    }
+
+    .legal-ai-btn{
+        font-size:.66rem;
+        padding:6px 10px;
+        min-height:30px;
+    }
 }
 
+/* 600px — Small Tablet / Large Phone */
+@media(max-width:600px){
+    .floating-nav{
+        padding:10px 14px;
+        width:96%;
+    }
+    .nav-logo{
+        width:40px;
+        height:40px;
+    }
+    .nav-text h1{
+        font-size:.92rem;
+    }
+    .nav-text p{
+        font-size:.68rem;
+        margin-top:2px;
+    }
+    .hero-content{
+        padding-top:110px;
+    }
+    .hero-rail-text h2{
+        font-size:clamp(2.2rem,9vw,3.2rem);
+        letter-spacing:-1.5px;
+    }
+    .hero-rail-text p{
+        font-size:.88rem;
+        line-height:1.7;
+        margin-top:14px;
+    }
+    .hero-rail-content{
+        margin-top:18px;
+    }
+    .hero-rail-header{
+        margin-bottom:24px;
+    }
+    .chapter-card{
+        width:82vw;
+        min-width:82vw;
+        flex:0 0 82vw;
+    }
+    .chapter-image-wrap{
+        height:150px;
+    }
+    .chapter-content{
+        min-height:200px;
+        padding:14px 16px 18px;
+    }
+    .chapter-content h3{
+        min-height:52px;
+        font-size:.98rem;
+        margin-top:12px;
+    }
+    .chapter-content p{
+        min-height:80px;
+        font-size:.8rem;
+        margin-top:8px;
+    }
+    .chapter-number{
+        font-size:.66rem;
+        padding:6px 12px;
+    }
+    .chapter-btn{
+        font-size:.86rem;
+        padding:10px 16px;
+    }
+}
+
+/* 480px — Existing small phone overrides */
 @media(max-width:480px){
     .ai-panel{
         height:82vh;
@@ -1747,6 +2034,307 @@ MUNICIPAL ASSISTANT — FLOATING PANEL
         width:26px;
         height:26px;
         font-size:.6rem;
+    }
+}
+
+/* 412px — Larger Phones (e.g. Pixel, Samsung) */
+@media(max-width:412px){
+    .floating-nav{
+        padding:8px 12px;
+    }
+    .nav-logo{
+        width:36px;
+        height:36px;
+    }
+    .nav-text h1{
+        font-size:.86rem;
+    }
+    .nav-text p{
+        font-size:.64rem;
+    }
+    .legal-ai-btn{
+        font-size:.62rem;
+        padding:5px 8px;
+        min-height:26px;
+    }
+    .hero-rail-text h2{
+        font-size:clamp(1.8rem,8.5vw,2.6rem);
+        letter-spacing:-1px;
+    }
+    .hero-rail-text p{
+        font-size:.84rem;
+        line-height:1.65;
+    }
+    .hero-rail-label{
+        font-size:.6rem;
+        letter-spacing:3px;
+    }
+    .hero-rail-status{
+        padding:10px 14px;
+        font-size:.76rem;
+        gap:8px;
+    }
+    .hero-status-dot{
+        width:8px;
+        height:8px;
+    }
+    .chapters-track{
+        gap:14px;
+        padding-top:40px;
+        padding-bottom:100px;
+    }
+    .chapter-card{
+        width:84vw;
+        min-width:84vw;
+        flex:0 0 84vw;
+    }
+    .chapter-image-wrap{
+        height:140px;
+    }
+    .hero-content{
+        padding-top:100px;
+    }
+}
+
+/* 390px — iPhone 12 / 13 / 14 / 15 */
+@media(max-width:390px){
+    .floating-nav{
+        padding:8px 10px;
+        border-radius:28px;
+    }
+    .nav-logo{
+        width:32px;
+        height:32px;
+    }
+    .nav-text h1{
+        font-size:.8rem;
+    }
+    .nav-text p{
+        font-size:.6rem;
+    }
+    .legal-ai-btn{
+        font-size:.58rem;
+        padding:4px 8px;
+        min-height:24px;
+    }
+    .hero-rail-text h2{
+        font-size:clamp(1.6rem,8vw,2.2rem);
+        letter-spacing:-.5px;
+    }
+    .hero-rail-text p{
+        font-size:.8rem;
+        line-height:1.6;
+        margin-top:10px;
+    }
+    .hero-rail-content{
+        margin-top:14px;
+    }
+    .hero-rail-header{
+        margin-bottom:18px;
+    }
+    .chapters-track{
+        gap:12px;
+        padding-top:32px;
+        padding-bottom:90px;
+    }
+    .chapter-card{
+        border-radius:32px;
+    }
+    .chapter-image-wrap{
+        height:130px;
+        border-radius:24px;
+    }
+    .chapter-content{
+        min-height:180px;
+        padding:12px 14px 16px;
+    }
+    .chapter-content h3{
+        min-height:46px;
+        font-size:.92rem;
+        margin-top:10px;
+    }
+    .chapter-content p{
+        min-height:72px;
+        font-size:.78rem;
+        line-height:1.55;
+        margin-top:6px;
+    }
+    .chapter-number{
+        font-size:.6rem;
+        padding:5px 10px;
+    }
+    .chapter-btn{
+        font-size:.8rem;
+        padding:8px 14px;
+        border-radius:14px;
+    }
+    .hero-content{
+        padding-top:90px;
+    }
+}
+
+/* 360px — iPhone SE (smallest) */
+@media(max-width:360px){
+    .floating-nav{
+        padding:6px 8px;
+        border-radius:24px;
+        width:98%;
+    }
+    .nav-logo{
+        width:28px;
+        height:28px;
+    }
+    .nav-text h1{
+        font-size:.74rem;
+        letter-spacing:-.3px;
+    }
+    .nav-text p{
+        font-size:.56rem;
+    }
+    .legal-ai-btn{
+        font-size:.54rem;
+        padding:3px 6px;
+        min-height:22px;
+        border-radius:999px;
+    }
+    .hero-rail-text h2{
+        font-size:clamp(1.4rem,7.5vw,1.9rem);
+        letter-spacing:-.3px;
+        line-height:.98;
+    }
+    .hero-rail-text p{
+        font-size:.76rem;
+        line-height:1.55;
+        margin-top:8px;
+    }
+    .hero-rail-label{
+        font-size:.54rem;
+        letter-spacing:2px;
+    }
+    .hero-rail-status{
+        padding:8px 12px;
+        font-size:.7rem;
+        border-radius:999px;
+    }
+    .chapters-track{
+        gap:10px;
+        padding-top:28px;
+        padding-bottom:80px;
+        padding-left:10px;
+        padding-right:10px;
+    }
+    .chapter-card{
+        width:88vw;
+        min-width:88vw;
+        flex:0 0 88vw;
+        border-radius:28px;
+    }
+    .chapter-image-wrap{
+        height:120px;
+        border-radius:20px;
+    }
+    .chapter-content{
+        min-height:160px;
+        padding:10px 12px 14px;
+    }
+    .chapter-content h3{
+        min-height:40px;
+        font-size:.86rem;
+        margin-top:8px;
+        line-height:1.2;
+    }
+    .chapter-content p{
+        min-height:64px;
+        font-size:.74rem;
+        line-height:1.5;
+        margin-top:6px;
+    }
+    .chapter-number{
+        font-size:.56rem;
+        padding:4px 8px;
+        letter-spacing:.5px;
+    }
+    .chapter-btn{
+        font-size:.76rem;
+        padding:7px 12px;
+        border-radius:12px;
+        min-height:34px;
+    }
+    .hero-content{
+        padding-top:84px;
+    }
+}
+
+/* 320px — Absolute minimum */
+@media(max-width:320px){
+    .floating-nav{
+        padding:5px 6px;
+        border-radius:20px;
+    }
+    .nav-logo{
+        width:24px;
+        height:24px;
+    }
+    .nav-text h1{
+        font-size:.68rem;
+    }
+    .nav-text p{
+        font-size:.52rem;
+        margin-top:1px;
+    }
+    .legal-ai-btn{
+        font-size:.5rem;
+        padding:3px 5px;
+        min-height:20px;
+    }
+    .hero-rail-text h2{
+        font-size:clamp(1.2rem,7vw,1.6rem);
+        letter-spacing:0;
+    }
+    .hero-rail-text p{
+        font-size:.72rem;
+        margin-top:6px;
+    }
+    .hero-rail-label{
+        font-size:.5rem;
+        letter-spacing:1.5px;
+    }
+    .chapters-track{
+        padding-left:6px;
+        padding-right:6px;
+        gap:8px;
+    }
+    .chapter-card{
+        width:92vw;
+        min-width:92vw;
+        flex:0 0 92vw;
+    }
+    .chapter-image-wrap{
+        width:calc(100% - 12px);
+        height:110px;
+        margin:6px auto 0;
+    }
+    .chapter-content{
+        min-height:150px;
+        padding:8px 10px 12px;
+    }
+    .chapter-content h3{
+        font-size:.8rem;
+    }
+    .chapter-content p{
+        font-size:.7rem;
+        min-height:56px;
+    }
+    .chapter-number{
+        font-size:.52rem;
+        padding:3px 7px;
+    }
+    .chapter-btn{
+        font-size:.72rem;
+        padding:6px 10px;
+    }
+    .footer-spacer{
+        height:20px;
     }
 }
 

@@ -1,0 +1,12 @@
+# Stale repos
+kostest/
+testersite/
+testsite/
+LGU-TESTER/
+
+# Empty directories preserved with .gitkeep
+# (only .gitkeep files in these)
+database/definitions/*
+!database/definitions/.gitkeep
+database/ordinances/*
+!database/ordinances/.gitkeep

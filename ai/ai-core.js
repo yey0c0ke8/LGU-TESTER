@@ -1849,25 +1849,34 @@ KOS.legalReasoningEngine = {
   },
 
   async enhanceWithAI(query, mode, results, crossRefs, citations, style, lang, emotion) {
-    if (!window.KOS_AI) return null;
+    if (!window.KOS_AI) {
+      console.log('[KOS] AI provider not available');
+      return null;
+    }
 
     try {
       if (mode === 'legal' && results && results.score > 0) {
         const context = this.formatKOSContext(results, crossRefs, citations);
-        if (!context) return null;
+        if (!context) {
+          console.log('[KOS] No context to enhance');
+          return null;
+        }
+        console.log('[KOS] Enhancing legal query with context:', context.substring(0, 200) + '...');
         return await window.KOS_AI.enhance({
           query, context, mode: 'legal', style, language: lang, emotion
         });
       }
 
       if (mode === 'general') {
+        console.log('[KOS] Enhancing general query');
         return await window.KOS_AI.enhance({
           query, context: null, mode: 'general', style, language: lang, emotion
         });
       }
 
       return null;
-    } catch {
+    } catch (e) {
+      console.error('[KOS] AI enhancement failed:', e.message);
       return null;
     }
   },
